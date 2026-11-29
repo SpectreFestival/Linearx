@@ -21,7 +21,7 @@ namespace {
         const int cols = static_cast<int>(matrix.Cols( ));
         for (int row = 0; row < rows; ++row) {
             for (int col = 0; col < cols; ++col) {
-                matrix(row, col) = static_cast<int>((row * 17 + col * 13 + 7) % 19) - 9;
+                matrix(row, col) = (row * 17 + col * 13 + 7) % 19 - 9;
             }
         }
     }
@@ -40,7 +40,7 @@ namespace {
                 for (int index = 0; index < inner; ++index) {
                     expected += static_cast<long long>(left(row, index)) * right(index, col);
                 }
-                if (actual(row, col) != static_cast<typename Actual::Scalar>(expected)) {
+                if (actual(row, col) != static_cast<Actual::Scalar>(expected)) {
                     return false;
                 }
             }
@@ -51,9 +51,9 @@ namespace {
 
 int main( ) {
     {
-        const linearx::Matrix<int, 2, 3> a{1, 2, 3, 4, 5, 6};
-        const linearx::Matrix<int, 3, 2> b{1, 2, 3, 4, 5, 6};
-        const auto c = a * b;
+        constexpr linearx::Matrix<int, 2, 3> a{1, 2, 3, 4, 5, 6};
+        constexpr linearx::Matrix<int, 3, 2> b{1, 2, 3, 4, 5, 6};
+        constexpr auto c = a * b;
         Check("static 2x3 * 3x2 shape", c.Rows( ) == 2 && c.Cols( ) == 2);
         Check("static 2x3 * 3x2 values", c(0, 0) == 22 && c(0, 1) == 28
                                          && c(1, 0) == 49 && c(1, 1) == 64);

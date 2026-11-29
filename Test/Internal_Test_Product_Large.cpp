@@ -21,7 +21,7 @@ namespace {
         const int cols = static_cast<int>(matrix.Cols( ));
         for (int row = 0; row < rows; ++row) {
             for (int col = 0; col < cols; ++col) {
-                matrix(row, col) = static_cast<int>((row * 17 + col * 13 + 7) % 19) - 9;
+                matrix(row, col) = (row * 17 + col * 13 + 7) % 19 - 9;
             }
         }
     }
@@ -37,7 +37,7 @@ namespace {
                 for (int index = 0; index < inner; ++index) {
                     expected += static_cast<long long>(left(row, index)) * right(index, col);
                 }
-                if (actual(row, col) != static_cast<typename Matrix::Scalar>(expected)) {
+                if (actual(row, col) != static_cast<Matrix::Scalar>(expected)) {
                     return false;
                 }
             }

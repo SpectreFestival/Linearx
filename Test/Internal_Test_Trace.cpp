@@ -20,7 +20,7 @@ int main( ) {
     using Matrix = linearx::Matrix<double, 0, 0>;
     using RowMajorMatrix = linearx::Matrix<double, 0, 0, linearx::Layout::RowMajor>;
 
-    const linearx::Matrix<double, 2, 2> staticMatrix{1.0, 2.0, 3.0, 4.0};
+    constexpr linearx::Matrix<double, 2, 2> staticMatrix{1.0, 2.0, 3.0, 4.0};
     Check("static trace", linearx::Trace(staticMatrix) == 5.0);
 
     const Matrix dynamicMatrix = Matrix::From(3, 3,

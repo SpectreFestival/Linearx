@@ -40,7 +40,7 @@ int main( ) {
           Format(Vector<double, 4>{1.0, -8.1956387e-07, 1.1920929e-07, 0.0}),
           "[ 1.00000000000000, -0.00000081956387,  0.00000011920929,  0.00000000000000]");
 
-    const Matrix<int, 2, 3> staticMatrix{1, 2, 3, 4, 5, 6};
+    constexpr Matrix<int, 2, 3> staticMatrix{1, 2, 3, 4, 5, 6};
     Check("matrix static colmajor", Format(staticMatrix), "[ 1,  2,  3]\n[ 4,  5,  6]");
 
     Check("matrix dynamic rowmajor",
@@ -48,7 +48,7 @@ int main( ) {
           "[ 1,  2,  3]\n[ 4,  5,  6]");
 
     Check("matrix dynamic colmajor",
-          Format(Matrix<int, 0, 0, Layout::ColMajor>::From(2, 3, 1, 2, 3, 4, 5, 6)),
+          Format(Matrix<int, 0, 0>::From(2, 3, 1, 2, 3, 4, 5, 6)),
           "[ 1,  2,  3]\n[ 4,  5,  6]");
 
     Check("matrix column", Format(Matrix<int, 3, 1>{1, 2, 3}), "[ 1]\n[ 2]\n[ 3]");

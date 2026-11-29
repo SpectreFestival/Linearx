@@ -45,9 +45,9 @@ int main( ) {
     }
 
     {
-        const linearx::Matrix<double, 3, 3> matrix{1.0, 2.0, 3.0,
-                                                   0.0, 1.0, 4.0,
-                                                   5.0, 6.0, 0.0};
+        constexpr linearx::Matrix<double, 3, 3> matrix{1.0, 2.0, 3.0,
+                                                       0.0, 1.0, 4.0,
+                                                       5.0, 6.0, 0.0};
         Check("static determinant", std::abs(linearx::Determinate(matrix) - 1.0) < 1e-12);
     }
 
@@ -64,7 +64,7 @@ int main( ) {
                                      1.0, 2.0, 3.0,
                                      0.0, 1.0, 4.0,
                                      5.0, 6.0, 0.0);
-        linearx::MatrixView view = matrix;
+        const linearx::MatrixView view = matrix;
         Check("view determinant", std::abs(linearx::Internal_Determinant(view) - 1.0) < 1e-12);
     }
 

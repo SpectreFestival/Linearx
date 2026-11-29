@@ -23,7 +23,7 @@ static_assert(std::is_same_v<linearx::Comparsion_Template<const VectorStatic&>, 
 
 int main( ) {
     linearx::Vector<std::uint8_t, 3> maskA{0, 0, 0};
-    const linearx::Vector<std::uint8_t, 3> maskB{1, 0, 1};
+    constexpr linearx::Vector<std::uint8_t, 3> maskB{1, 0, 1};
     auto& result = linearx::Expression::Assignment(maskA, maskB, std::logical_or<>{});
     return result[0] == 1 && result[1] == 0 && result[2] == 1 ? 0 : 1;
 }

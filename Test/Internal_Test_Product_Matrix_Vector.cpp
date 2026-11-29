@@ -26,7 +26,7 @@ namespace {
             for (std::size_t col = 0; col < matrix.Cols( ); ++col) {
                 expected += static_cast<long long>(matrix(row, col)) * input[col];
             }
-            if (actual[row] != static_cast<typename Vector::Scalar>(expected)) {
+            if (actual[row] != static_cast<Vector::Scalar>(expected)) {
                 return false;
             }
         }
@@ -36,18 +36,18 @@ namespace {
 
 int main( ) {
     {
-        const linearx::Matrix<int, 2, 3> matrix{1, 2, 3, 4, 5, 6};
-        const linearx::Vector<int, 3> vector{1, 2, 3};
-        const auto result = matrix * vector;
+        constexpr linearx::Matrix<int, 2, 3> matrix{1, 2, 3, 4, 5, 6};
+        constexpr linearx::Vector<int, 3> vector{1, 2, 3};
+        constexpr auto result = matrix * vector;
         static_assert(std::is_same_v<decltype(result), const linearx::Vector<int, 2>>);
         Check("static colmajor matrix-vector", result[0] == 14 && result[1] == 32);
     }
 
     {
         using Matrix = linearx::Matrix<int, 2, 3, linearx::Layout::RowMajor>;
-        const Matrix matrix{1, 2, 3, 4, 5, 6};
-        const linearx::Vector<int, 3> vector{1, 2, 3};
-        const auto result = matrix * vector;
+        constexpr Matrix matrix{1, 2, 3, 4, 5, 6};
+        constexpr linearx::Vector<int, 3> vector{1, 2, 3};
+        constexpr auto result = matrix * vector;
         Check("static rowmajor matrix-vector", result[0] == 14 && result[1] == 32);
     }
 

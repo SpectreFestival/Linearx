@@ -21,9 +21,9 @@ int main( ) {
     using RowMajorMatrix = linearx::Matrix<double, 0, 0, linearx::Layout::RowMajor>;
 
     {
-        const linearx::Matrix<double, 3, 3> matrix{1.0, 0.0, 0.0,
-                                                   0.0, 2.0, 0.0,
-                                                   0.0, 0.0, 3.0};
+        constexpr linearx::Matrix<double, 3, 3> matrix{1.0, 0.0, 0.0,
+                                                       0.0, 2.0, 0.0,
+                                                       0.0, 0.0, 3.0};
         Check("static full rank", linearx::Rank(matrix) == 3);
     }
 
@@ -56,7 +56,7 @@ int main( ) {
     }
 
     {
-        const linearx::Matrix<int, 2, 3> matrix{1, 2, 3, 4, 5, 6};
+        constexpr linearx::Matrix<int, 2, 3> matrix{1, 2, 3, 4, 5, 6};
         Check("integer rank", linearx::Rank(matrix) == 2);
     }
 

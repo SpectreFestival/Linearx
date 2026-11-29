@@ -66,10 +66,10 @@ namespace {
 }
 
 int main( ) {
-    const linearx::Matrix<double, 3, 3> packed{2, 3, 4, 0.5, 1, 2, 0.25, 0.5, 3};
+    constexpr linearx::Matrix<double, 3, 3> packed{2, 3, 4, 0.5, 1, 2, 0.25, 0.5, 3};
     Check("col-major extraction", CheckExtraction(packed));
 
-    const linearx::Matrix<double, 3, 3, linearx::Layout::RowMajor> packedRowMajor{
+    constexpr linearx::Matrix<double, 3, 3, linearx::Layout::RowMajor> packedRowMajor{
             2, 3, 4, 0.5, 1, 2, 0.25, 0.5, 3};
     Check("row-major extraction", CheckExtraction(packedRowMajor));
 
@@ -90,13 +90,13 @@ int main( ) {
             1, 2, 3, 4);
     Check("row-major decomposition", CheckDecomposition(rowMajorMatrix));
 
-    const linearx::Matrix<double, 4, 4> staticMatrix{4, 3, 2, 1,
-                                                     3, 4, 3, 2,
-                                                     2, 3, 4, 3,
-                                                     1, 2, 3, 4};
+    constexpr linearx::Matrix<double, 4, 4> staticMatrix{4, 3, 2, 1,
+                                                         3, 4, 3, 2,
+                                                         2, 3, 4, 3,
+                                                         1, 2, 3, 4};
     Check("static col-major decomposition", CheckDecomposition(staticMatrix));
 
-    const linearx::Matrix<double, 4, 4, linearx::Layout::RowMajor> staticRowMajorMatrix{
+    constexpr linearx::Matrix<double, 4, 4, linearx::Layout::RowMajor> staticRowMajorMatrix{
             4, 3, 2, 1,
             3, 4, 3, 2,
             2, 3, 4, 3,

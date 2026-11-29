@@ -43,10 +43,9 @@ static_assert(std::is_same_v<decltype(std::declval<MatrixStatic&>( ).Span( )), s
 static_assert(std::is_same_v<decltype(std::declval<const TensorDynamic&>( ).Span( )), std::span<const int>>);
 
 int main( ) {
-    std::mt19937 generator{12345};
 
-    const auto vectorOnes = VectorStatic::Ones( );
-    const auto vectorZeros = VectorStatic::Zeros( );
+    constexpr auto vectorOnes = VectorStatic::Ones( );
+    constexpr auto vectorZeros = VectorStatic::Zeros( );
     Check("vector ones size", vectorOnes.Size( ) == 3);
     Check("vector ones values", std::ranges::all_of(vectorOnes, [ ](const int value) { return value == 1; }));
     Check("vector zeros", std::ranges::all_of(vectorZeros, [ ](const int value) { return value == 0; }));
@@ -57,7 +56,7 @@ int main( ) {
     Check("vector dynamic zeros", vectorDynamicZeros.Size( ) == 4 && std::ranges::all_of(vectorDynamicZeros, [ ](const int value) { return value == 0; }));
 
     const auto vectorLike = vectorDynamicOnes.Like( );
-    const auto vectorStaticLike = vectorOnes.Like( );
+    constexpr auto vectorStaticLike = vectorOnes.Like( );
     Check("vector like dynamic", vectorLike.Size( ) == 4 && std::ranges::all_of(vectorLike, [ ](const int value) { return value == 0; }));
     Check("vector like static", vectorStaticLike.Size( ) == 3 && std::ranges::all_of(vectorStaticLike, [ ](const int value) { return value == 0; }));
 
@@ -75,12 +74,12 @@ int main( ) {
     Check("vector span absolute end", sequenceVector.Span(1, 100).size( ) == 2 && sequenceVector.Span(1, 100)[1] == 3);
     Check("vector span clamp begin", sequenceVector.Span(10).empty( ));
     Check("vector span clamp negative", sequenceVector.Span(0, -10).empty( ));
-    const VectorStatic constVector{1, 2, 3};
+    constexpr VectorStatic constVector{1, 2, 3};
     Check("vector const span", constVector.Span(1, -1).size( ) == 1 && constVector.Span(1, -1)[0] == 2);
     Check("vector dynamic span", vectorDynamicOnes.Span(1, -1).size( ) == 2);
 
-    const auto matrixOnes = MatrixStatic::Ones( );
-    const auto matrixZeros = MatrixStatic::Zeros( );
+    constexpr auto matrixOnes = MatrixStatic::Ones( );
+    constexpr auto matrixZeros = MatrixStatic::Zeros( );
     Check("matrix ones", std::ranges::all_of(matrixOnes, [ ](const int value) { return value == 1; }));
     Check("matrix zeros", std::ranges::all_of(matrixZeros, [ ](const int value) { return value == 0; }));
     Check("matrix like", matrixZeros.Like( ).Rows( ) == 2 && matrixZeros.Like( ).Cols( ) == 3
@@ -113,15 +112,15 @@ int main( ) {
     matrixDynamicClone(0, 0) = 9;
     Check("matrix dynamic clone deep", matrixDynamicOnes(0, 0) == 1 && matrixDynamicClone(0, 0) == 9);
 
-    const MatrixStatic logicalMatrix{1, 2, 3, 4, 5, 6};
+    constexpr MatrixStatic logicalMatrix{1, 2, 3, 4, 5, 6};
     const std::span<const int> matrixStorage = logicalMatrix.Span( );
     Check("matrix span size", matrixStorage.size( ) == 6);
     Check("matrix span storage order", matrixStorage[0] == 1 && matrixStorage[1] == 4 && matrixStorage[2] == 2 && matrixStorage[5] == 6);
     Check("matrix span negative end", logicalMatrix.Span(1, -1).size( ) == 4);
     Check("matrix span clamp", logicalMatrix.Span(0, 100).size( ) == 6 && logicalMatrix.Span(10).empty( ));
 
-    const auto tensorOnes = TensorStatic::Ones( );
-    const auto tensorZeros = TensorStatic::Zeros( );
+    constexpr auto tensorOnes = TensorStatic::Ones( );
+    constexpr auto tensorZeros = TensorStatic::Zeros( );
     Check("tensor ones", std::ranges::all_of(tensorOnes, [ ](const int value) { return value == 1; }));
     Check("tensor zeros", std::ranges::all_of(tensorZeros, [ ](const int value) { return value == 0; }));
     Check("tensor like", tensorOnes.Like( ).Rank( ) == 2
@@ -131,7 +130,7 @@ int main( ) {
     tensorClone(0, 0) = 9;
     Check("tensor clone deep", tensorOnes(0, 0) == 1 && tensorClone(0, 0) == 9);
 
-    const TensorStatic logicalTensor{1, 2, 3, 4, 5, 6};
+    constexpr TensorStatic logicalTensor{1, 2, 3, 4, 5, 6};
     const std::span<const int> tensorStorage = logicalTensor.Span( );
     Check("tensor span order", tensorStorage.size( ) == 6 && tensorStorage[0] == 1 && tensorStorage[5] == 6);
     Check("tensor span negative end", logicalTensor.Span(1, -1).size( ) == 4 && logicalTensor.Span(1, -1)[0] == 2);
@@ -196,8 +195,8 @@ int main( ) {
     Check("bool randn size", boolVector.Size( ) == 8);
     const auto boolRange = linearx::Vector<bool, 8>::Randn(true, true);
     Check("bool randn fixed", std::ranges::all_of(boolRange, [ ](const bool value) { return value; }));
-    const auto boolOnes = linearx::Vector<bool, 4>::Ones( );
-    const auto boolZeros = linearx::Vector<bool, 4>::Zeros( );
+    constexpr auto boolOnes = linearx::Vector<bool, 4>::Ones( );
+    constexpr auto boolZeros = linearx::Vector<bool, 4>::Zeros( );
     Check("bool ones", std::ranges::all_of(boolOnes, [ ](const bool value) { return value; }));
     Check("bool zeros", std::ranges::all_of(boolZeros, [ ](const bool value) { return !value; }));
 

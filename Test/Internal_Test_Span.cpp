@@ -67,21 +67,21 @@ static_assert(std::is_constructible_v<std::span<const int, 6>, const TensorStati
 static_assert(!std::is_convertible_v<const VectorStatic&, std::span<const int, 3>>);
 
 int main( ) {
-    const VectorStatic vectorStatic{1, 2, 3};
+    constexpr VectorStatic vectorStatic{1, 2, 3};
     VectorDynamic vectorDynamic = VectorDynamic::From(5, {1, 2, 3, 4, 5});
-    const MatrixStatic matrixStatic{1, 2, 3, 4, 5, 6};
+    constexpr MatrixStatic matrixStatic{1, 2, 3, 4, 5, 6};
     MatrixDynamic matrixDynamic = MatrixDynamic::From(2, 3, 1, 2, 3, 4, 5, 6);
-    const TensorStatic tensorStatic{1, 2, 3, 4, 5, 6};
+    constexpr TensorStatic tensorStatic{1, 2, 3, 4, 5, 6};
     TensorDynamic tensorDynamic = TensorDynamic::From({2, 3}, {1, 2, 3, 4, 5, 6});
     VectorDynamic vectorEmpty;
     MatrixDynamic matrixEmpty;
     TensorDynamic tensorEmpty;
 
-    const std::span<const int> spanVectorStatic = vectorStatic;
+    const std::span spanVectorStatic = vectorStatic;
     std::span<const int> spanVectorDynamic = vectorDynamic;
-    const std::span<const int> spanMatrixStatic = matrixStatic;
+    const std::span spanMatrixStatic = matrixStatic;
     std::span<const int> spanMatrixDynamic = matrixDynamic;
-    const std::span<const int> spanTensorStatic = tensorStatic;
+    const std::span spanTensorStatic = tensorStatic;
     std::span<const int> spanTensorDynamic = tensorDynamic;
     const std::span<const int> spanVectorEmpty = vectorEmpty;
     const std::span<const int> spanMatrixEmpty = matrixEmpty;

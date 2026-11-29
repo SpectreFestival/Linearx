@@ -38,10 +38,10 @@ int main( ) {
     }
 
     {
-        const linearx::Matrix<double, 3, 3> a{4.0, 3.0, 2.0,
-                                               3.0, 4.0, 3.0,
-                                               2.0, 3.0, 4.0};
-        const linearx::Vector<double, 3> b{1.0, 2.0, 3.0};
+        constexpr linearx::Matrix<double, 3, 3> a{4.0, 3.0, 2.0,
+                                                  3.0, 4.0, 3.0,
+                                                  2.0, 3.0, 4.0};
+        constexpr linearx::Vector<double, 3> b{1.0, 2.0, 3.0};
         auto [x, ok] = linearx::Solve(a, b);
         const auto residual = a * x - b;
         Check("static solve", ok && residual[0] < 1e-12 && residual[1] < 1e-12
@@ -49,11 +49,11 @@ int main( ) {
     }
 
     {
-        const linearx::Matrix<double, 3, 3, linearx::Layout::RowMajor> a{
+        constexpr linearx::Matrix<double, 3, 3, linearx::Layout::RowMajor> a{
                 4.0, 3.0, 2.0,
                 3.0, 4.0, 3.0,
                 2.0, 3.0, 4.0};
-        const linearx::Vector<double, 3> b{1.0, 2.0, 3.0};
+        constexpr linearx::Vector<double, 3> b{1.0, 2.0, 3.0};
         auto [x, ok] = linearx::Solve(a, std::move(b));
         const auto residual = a * x - linearx::Vector<double, 3>{1.0, 2.0, 3.0};
         Check("static row-major solve", ok && residual[0] < 1e-12

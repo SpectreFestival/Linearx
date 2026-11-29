@@ -82,7 +82,7 @@ int main( ) {
     CHECK(t23.Data( ) != nullptr);
     CHECK(std::ranges::all_of(t23, [](const int value) { return value == 0; }));
 
-    const std::size_t runtimeAxis = 1;
+    constexpr std::size_t runtimeAxis = 1;
     CHECK(t23.Extent(runtimeAxis) == 3);
 
     std::ranges::for_each(Iota(2), [&] (const std::size_t rowIndex) {
@@ -120,14 +120,14 @@ int main( ) {
     const auto fromList = linearx::Tensor<int, 2, 3>::From({0, 1, 2, 3, 4, 5});
     CHECK(fromList(1, 0) == 3);
 
-    std::array<int, 6> sourceValues{0, 1, 2, 3, 4, 5};
+    std::array sourceValues{0, 1, 2, 3, 4, 5};
     const auto fromSpan = linearx::Tensor<int, 2, 3>::From(std::span<int>{sourceValues});
     CHECK(fromSpan(1, 1) == 4);
 
     const linearx::Tensor<int, 2, 3> fromConstructor(std::span<int>{sourceValues});
     CHECK(fromConstructor(0, 2) == 2);
 
-    const linearx::Tensor<int, 2, 3> fromShortList({1, 2});
+    constexpr linearx::Tensor<int, 2, 3> fromShortList({1, 2});
     CHECK(fromShortList(0, 0) == 1);
     CHECK(fromShortList(1, 2) == 0);
 
@@ -205,14 +205,14 @@ int main( ) {
     CHECK(*d23.rbegin( ) == 5);
     CHECK(*d23.crbegin( ) == 5);
 
-    const std::array<std::size_t, 3> dimensions{3, 2, 2};
+    constexpr std::array<std::size_t, 3> dimensions{3, 2, 2};
     linearx::Tensor<int, 0> d322(std::span<const std::size_t>{dimensions});
     CHECK(d322.Size( ) == 12);
     CHECK(d322.Rank( ) == 3);
     CHECK(d322.Extent(0) == 3);
     CHECK(d322.Extent(1) == 2);
     CHECK(d322.Extent(2) == 2);
-    CHECK(d322.Shape( ) == std::vector<std::size_t>(dimensions.begin( ), dimensions.end( )));
+    CHECK(d322.Shape( ) == std::vector(dimensions.begin( ), dimensions.end( )));
     CHECK(std::ranges::all_of(d322, [](const int value) { return value == 0; }));
 
     d322(2, 1, 1) = 11;
@@ -231,14 +231,14 @@ int main( ) {
     CHECK(dynamicFrom(1, 2) == 6);
 
     std::array<std::size_t, 2> sourceDimensions{2, 3};
-    std::array<int, 6> sourceElements{1, 2, 3, 4, 5, 6};
+    std::array sourceElements{1, 2, 3, 4, 5, 6};
     const auto dynamicFromSpan = linearx::Tensor<int, 0>::From(std::span<const std::size_t>{sourceDimensions}, std::span<int>{sourceElements});
     CHECK(dynamicFromSpan(1, 2) == 6);
 
     // --------------------------------------------------------------------------------------
     // Dynamic tensor: Reshape keeps the storage, rejects a mismatched product.
     // --------------------------------------------------------------------------------------
-    std::vector<int> snapshot(d23.begin( ), d23.end( ));
+    std::vector snapshot(d23.begin( ), d23.end( ));
     d23.Reshape({3, 2});
     CHECK(d23.Shape( ) == std::vector<std::size_t>{3, 2});
     CHECK(d23.Size( ) == 6);
@@ -250,9 +250,9 @@ int main( ) {
     CHECK(d23.Shape( ) == std::vector<std::size_t>{3, 2});
     CHECK(std::ranges::equal(d23, snapshot));
 
-    const std::array<std::size_t, 3> reshapedDimensions{2, 1, 3};
+    constexpr std::array<std::size_t, 3> reshapedDimensions{2, 1, 3};
     d23.Reshape(std::span<const std::size_t>{reshapedDimensions});
-    CHECK(d23.Shape( ) == std::vector<std::size_t>(reshapedDimensions.begin( ), reshapedDimensions.end( )));
+    CHECK(d23.Shape( ) == std::vector(reshapedDimensions.begin( ), reshapedDimensions.end( )));
     CHECK(std::ranges::equal(d23, snapshot));
     CHECK(d23(1, 0, 2) == 5);
 
@@ -273,7 +273,7 @@ int main( ) {
 
     d322.Resize(std::span<const std::size_t>{dimensions});
     CHECK(d322.Size( ) == 12);
-    CHECK(d322.Shape( ) == std::vector<std::size_t>(dimensions.begin( ), dimensions.end( )));
+    CHECK(d322.Shape( ) == std::vector(dimensions.begin( ), dimensions.end( )));
 
     d23.Reshape({3, 2});
     CHECK(d23.Shape( ) == std::vector<std::size_t>{3, 2});
@@ -289,11 +289,11 @@ int main( ) {
     CHECK(ThrowsOutOfRange([&] { (void) cd322(3, 0, 0); }));
     CHECK(ThrowsOutOfRange([&] { (void) d23.Extent(7); }));
 
-    const std::array<std::size_t, 1> singleIndex{0};
+    constexpr std::array<std::size_t, 1> singleIndex{};
     CHECK(ThrowsOutOfRange([&] { (void) d23(std::span<const std::size_t>{singleIndex}); }));
     CHECK(ThrowsOutOfRange([&] { (void) d23({1, 2, 3}); }));
 
-    const std::array<std::size_t, 2> validIndices{1, 1};
+    constexpr std::array<std::size_t, 2> validIndices{1, 1};
     CHECK(d23(1, 1) == 3);
     CHECK(d23(std::span<const std::size_t>{validIndices}) == 3);
     CHECK(d23({1, 1}) == 3);

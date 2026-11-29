@@ -64,9 +64,9 @@ int main( ) {
     }
 
     {
-        const linearx::Matrix<double, 3, 3> matrix{4.0, 3.0, 2.0,
-                                                   3.0, 4.0, 3.0,
-                                                   2.0, 3.0, 4.0};
+        constexpr linearx::Matrix<double, 3, 3> matrix{4.0, 3.0, 2.0,
+                                                       3.0, 4.0, 3.0,
+                                                       2.0, 3.0, 4.0};
         auto [inverse, success] = linearx::Inverse(matrix);
         Check("static inverse", success);
         Check("static residual", IsIdentity(matrix * inverse));

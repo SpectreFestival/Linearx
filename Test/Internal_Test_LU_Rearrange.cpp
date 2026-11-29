@@ -9,9 +9,9 @@ int main( ) {
     Vector forward = Vector::From(3, {10, 20, 30});
     Vector inverse = forward;
 
-    linearx::VectorView displacementView = displacement;
-    linearx::VectorView forwardView = forward;
-    linearx::VectorView inverseView = inverse;
+    const linearx::VectorView displacementView = displacement;
+    const linearx::VectorView forwardView = forward;
+    const linearx::VectorView inverseView = inverse;
 
     linearx::Internal_Forward_Rearrange_From_Displacement(displacementView, forwardView);
     linearx::Internal_Backward_Rearrange_From_Displacement(displacementView, inverseView);
@@ -20,7 +20,7 @@ int main( ) {
     const bool inverseOk = inverse[0] == 20 && inverse[1] == 30 && inverse[2] == 10;
 
     Vector roundTrip = Vector::From(3, {10, 20, 30});
-    linearx::VectorView roundTripView = roundTrip;
+    const linearx::VectorView roundTripView = roundTrip;
     linearx::Internal_Forward_Rearrange_From_Displacement(displacementView, roundTripView);
     linearx::Internal_Backward_Rearrange_From_Displacement(displacementView, roundTripView);
     const bool roundTripOk = roundTrip[0] == 10 && roundTrip[1] == 20 && roundTrip[2] == 30;
