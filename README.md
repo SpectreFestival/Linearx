@@ -280,6 +280,7 @@ Linearx/
 ├── Test/                  standalone internal tests
 ├── Benchmark/             internal Google Benchmark sources
 ├── GTest/                 GoogleTest sources
+├── Python/                PyLinearx bindings for Core
 ├── ThirdPart/             vendored third-party dependencies
 ├── CMakeLists.txt
 ├── main.cpp
@@ -381,6 +382,45 @@ Disable benchmarks if needed:
 
 ```bash
 cmake -S . -B build -DLINEARX_BUILD_BENCHMARKS=OFF
+```
+
+---
+
+## Python Bindings
+
+The `Python/` directory builds the `PyLinearx` extension module. The import name is `linearx`:
+
+```python
+import linearx
+
+v = linearx.Vector([1, 2, 3])
+m = linearx.Matrix([[1, 2], [3, 4]])
+
+print(v + v)
+print(m @ m)   # matrix product
+print(m * m)   # element-wise product
+```
+
+The first Core binding supports dynamic `Vector`, `Matrix`, and `Tensor` with these runtime scalar
+types:
+
+```text
+SSInt08, SSInt16, SSInt32, SSInt64
+SUInt08, SUInt16, SUInt32, SUInt64
+SSFloat, SDFloat
+```
+
+Build target:
+
+```bash
+cmake -S . -B build
+cmake --build build --config Release --target PyLinearx
+```
+
+Disable Python bindings if needed:
+
+```bash
+cmake -S . -B build -DLINEARX_BUILD_PYTHON=OFF
 ```
 
 ---

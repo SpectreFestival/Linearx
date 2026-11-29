@@ -11,6 +11,7 @@ endif()
 
 option(LINEARX_BUILD_BENCHMARKS "Build internal Google Benchmark targets" ON)
 option(LINEARX_BUILD_TESTS "Build GoogleTest targets" ON)
+option(LINEARX_BUILD_PYTHON "Build the PyLinearx Python extension" ON)
 
 # -----------------------------------------------------------------------------
 # Common target
@@ -93,8 +94,19 @@ if(LINEARX_BUILD_TESTS)
 endif()
 
 # -----------------------------------------------------------------------------
+# Python extension
+# -----------------------------------------------------------------------------
+if(LINEARX_BUILD_PYTHON)
+    add_subdirectory(Python)
+endif()
+
+# -----------------------------------------------------------------------------
 # Demo executable
 # -----------------------------------------------------------------------------
 add_executable(Linearx main.cpp)
 target_link_libraries(Linearx PRIVATE Linearx_Headers)
 linearx_apply_build_flags(Linearx)
+
+target_include_directories(Linearx PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/ThirdPart/pybind11
+)

@@ -5,3 +5,8 @@
 /.idea/
 /.vs/
 /.vscode/
+/build-py/
+/BLAS/
+/LAPACK/
+/CBLAS/
+/__BLAS__/
