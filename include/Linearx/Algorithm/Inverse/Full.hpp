@@ -59,7 +59,7 @@ namespace linearx {
             Vector<Scalar, 0> rhs = Vector<Scalar, 0>::Zeros(size);
             rhs[col] = Scalar{1};
 
-            auto [solution, success] = Internal_Solve_From_Factors(lu, ipiv, std::move(rhs));
+            auto [solution, success] = Internal_LU_Solve_From_Factors(lu, ipiv, std::move(rhs));
             if (!success) {
                 return false;
             }

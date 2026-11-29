@@ -10,6 +10,7 @@
 #include <Linearx/Core/Error.hpp>
 #include <Linearx/Core/Expression.hpp>
 #include <Linearx/Core/Arithmetic.hpp>
+#include <Linearx/Core/Unary.hpp>
 #include <Linearx/Core/Assignment.hpp>
 #include <Linearx/Core/Comparsion.hpp>
 #include <Linearx/Core/Production.hpp>
