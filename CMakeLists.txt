@@ -109,4 +109,5 @@ linearx_apply_build_flags(Linearx)
 
 target_include_directories(Linearx PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/ThirdPart/pybind11
+        ${CMAKE_CURRENT_SOURCE_DIR}/ThirdPart/benchmark/include
 )

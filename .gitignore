@@ -1,5 +1,5 @@
 /build
-/cmake-build_debug/
+/cmake-build-debug/
 /cmake-build-release/
 /ThridPart/
 /.idea/
@@ -10,3 +10,13 @@
 /LAPACK/
 /CBLAS/
 /__BLAS__/
+/Unique.hpp
+/Accelerate/.vs
+/Accelerate/Accelerate
+/Accelerate/Accelerate.slnx
+/Accelerate/Accelerate.vcxproj
+/Accelerate/Accelerate.vcxproj.user
+/*.LNVX
+/*.LNMX
+/*.LNTX
+/.*LNUX

@@ -8,10 +8,10 @@ TEST(CoreVector, Arithmetic) {
     linearx::Vector<double, 3> left{1.0, 2.0, 3.0};
     linearx::Vector<double, 3> right{4.0, 5.0, 6.0};
 
-    const auto sum = left + right;
-    const auto difference = right - left;
-    const auto product = left * right;
-    const auto quotient = right / left;
+    const auto sum          = left  + right;
+    const auto difference   = right -  left;
+    const auto product      = left  * right;
+    const auto quotient     = right /  left;
 
     EXPECT_DOUBLE_EQ(sum[0], 5.0);
     EXPECT_DOUBLE_EQ(sum[2], 9.0);
@@ -23,10 +23,10 @@ TEST(CoreVector, Arithmetic) {
 TEST(CoreMatrix, ArithmeticAndProduct) {
     using Matrix = linearx::Matrix<double, 2, 2>;
 
-    constexpr Matrix left{4.0, 3.0, 2.0, 1.0};
+    constexpr Matrix left {4.0, 3.0, 2.0, 1.0};
     constexpr Matrix right{1.0, 0.0, 0.0, 1.0};
 
-    const auto sum = left + right;
+    constexpr auto sum     = left + right;
     constexpr auto product = left * right;
 
     EXPECT_DOUBLE_EQ(sum(0, 0), 5.0);
