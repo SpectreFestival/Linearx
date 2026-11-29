@@ -70,8 +70,9 @@ auto d = a * 2.0f - b;
 
 Core is responsible for containers and element-wise expression semantics only.
 
-Transpose, rotation, scaling, Householder transforms, Givens transforms, and similar operations are
-transformations. They belong to the `Transform` module, not to Core.
+Transpose, rotation, scaling, and general orthogonal transforms belong to the `Transform` module.
+The Householder reflector used internally by QR lives in `Algorithm/Householder`, because it is a
+numerical factorization primitive rather than a user-facing container transform.
 
 This keeps responsibilities clear:
 
@@ -95,6 +96,7 @@ Core module:
 - `VectorView`
 - `TensorView`
 - Arithmetic operators
+- Unary `+`, `-`, and `~`
 - Compound assignment
 - Comparisons
 - Expression dispatch
@@ -103,22 +105,31 @@ Core module:
 - Traits
 - Unified error handling
 
-Algorithm module, implemented or being completed:
+Algorithm module:
 
 - LU decomposition
 - LAPACK-style `ipiv` permutation handling
 - `P / L / U` factor extraction
-- Linear system solving
-- Determinant
-- Matrix inverse
+- Tridiagonal Thomas LU factorization
+- Linear system solving with a default LU solver
+- Householder QR solver
+- Triangular, Cauchy, BRSI, Neumann, and Newton-Schulz inverse routines
+- Full and view-level matrix inversion
+- Determinant kernels for dense, diagonal, triangular, Vandermonde, arrow, circulant,
+  skew-symmetric, idempotent, and involutory matrices
+- Direct determinant instances for orders one through four
 - Trace
 - Element sum
 - Numerical rank
+- Condition-number estimation
 
 ### In Progress
 
 Many Algorithm headers and the Transform, Signal, Geometry, Sparse, ML, and Image modules are
 currently empty. They are future roadmap items, not finished features.
+
+The next planned Algorithm work is Norm, followed by Cholesky/LDL and a public least-squares
+entry point built on the existing Householder QR implementation.
 
 ---
 
@@ -127,8 +138,9 @@ currently empty. They are future roadmap items, not finished features.
 ### Requirements
 
 - C++20;
+- CMake 3.20 or newer;
 - GCC, Clang, MSVC, or MinGW;
-- AVX2-capable hardware when using the Sequence/AVX code.
+- Python 3.9+ and pybind11 only when building the optional Python bindings.
 
 ### Include Headers
 
@@ -229,18 +241,13 @@ You can also compile directly with the include path:
 g++ -std=c++20 -O3 -Iinclude main.cpp
 ```
 
-When using Sequence/AVX code, enable AVX2:
-
-```bash
-g++ -std=c++20 -O3 -mavx2 -Iinclude main.cpp
-```
-
 ### CMake Targets
 
 ```text
 Linearx              demo executable
 Linearx_Benchmark    internal Google Benchmark target
 Linearx_GTest        GoogleTest target
+PyLinearx            optional Python extension
 ```
 
 Google Benchmark is taken from:
@@ -257,8 +264,12 @@ The CMake configuration supports MSVC, MinGW, Clang, and GCC:
 - MSVC: `/W4 /permissive- /O2`
 - MinGW / GCC / Clang: `-Wall -Wextra -Wpedantic -O3`
 
-AVX2 flags are intentionally not applied globally because most Core and Algorithm code is portable.
-Add `-mavx2` only when a target uses the Sequence/AVX headers.
+Build the Python extension only when needed:
+
+```bash
+cmake -S . -B build -DLINEARX_BUILD_PYTHON=ON
+cmake --build build --config Release --target PyLinearx
+```
 
 ---
 
@@ -281,6 +292,7 @@ Linearx/
 ├── Benchmark/             internal Google Benchmark sources
 ├── GTest/                 GoogleTest sources
 ├── Python/                PyLinearx bindings for Core
+├── Example/PyLinearx/     runnable Python example template
 ├── ThirdPart/             vendored third-party dependencies
 ├── CMakeLists.txt
 ├── main.cpp
@@ -294,7 +306,7 @@ Linearx/
 | Module      | Responsibility                                                            | Status      |
 |-------------|---------------------------------------------------------------------------|-------------|
 | `Core`      | `Vector`, `Matrix`, `Tensor`, views, expressions, basic arithmetic        | Implemented |
-| `Algorithm` | LU, Solve, Determinant, Inverse, Trace, Sum, Rank, and related algorithms | In progress |
+| `Algorithm` | LU, Thomas, QR, Solve, Determinant, Inverse, Condition, Trace, Sum, Rank | In progress |
 | `Transform` | Transpose, rotations, scaling, orthogonal transforms                      | Roadmap     |
 | `Signal`    | FFT, DCT, convolution, and related algorithms                             | Roadmap     |
 | `Geometry`  | Geometry transforms and calculations                                      | Roadmap     |
@@ -320,14 +332,17 @@ Internal_Test_xxx.cpp
 Current coverage includes:
 
 - Container construction and sizes;
-- Arithmetic, assignment, and comparison;
+- Arithmetic, unary operators, assignment, and comparison;
 - Matrix/vector multiplication;
 - Views;
 - Formatting;
 - LU decomposition and permutation;
-- Solve;
-- Determinant;
-- Inverse;
+- Thomas tridiagonal LU;
+- Solve with the default LU solver;
+- Householder QR and QR solve;
+- Determinant kernels, including direct 1x1-4x4 instances;
+- Inverse kernels, including triangular, BRSI, Neumann, and Newton-Schulz paths;
+- Condition-number estimation;
 - Trace;
 - Sum;
 - Rank.
@@ -410,6 +425,10 @@ SUInt08, SUInt16, SUInt32, SUInt64
 SSFloat, SDFloat
 ```
 
+The generated extension is `linearx*.pyd` on Windows or `linearx*.so` elsewhere. A type stub,
+`linearx.pyi`, is copied next to the extension by CMake so IDEs and type checkers can display the
+public signatures.
+
 Build target:
 
 ```bash
@@ -421,6 +440,33 @@ Disable Python bindings if needed:
 
 ```bash
 cmake -S . -B build -DLINEARX_BUILD_PYTHON=OFF
+```
+
+On Windows the Python interpreter and compiler must use the same ABI: MSYS2/MinGW Python with
+MinGW, or official CPython with MSVC. Mixing them produces `DLL load failed` errors.
+
+A complete runnable template is available at:
+
+```text
+Example/PyLinearx/
+```
+
+It contains `demo.py`, `linearx.pyi`, and build/run scripts for Windows and Unix-like systems.
+
+Typical Python usage:
+
+```python
+import linearx
+
+v = linearx.Vector([1, 2, 3], dtype=linearx.DType.SSInt32)
+f = v.astype(linearx.DType.SSFloat)
+
+m = linearx.Matrix([[1.0, 2.0], [3.0, 4.0]])
+print(m * m)   # element-wise
+print(m @ m)   # matrix product
+
+t = linearx.Tensor([2, 2], [1.0, 2.0, 3.0, 4.0])
+print(t.shape)
 ```
 
 ---
@@ -467,6 +513,9 @@ Core arithmetic is dispatched through the Expression layer and supports:
 - Compound assignment;
 - Comparison.
 
+Unary `+`, unary `-`, and integral bitwise `~` are implemented directly in `Core/Unary.hpp` without
+building an expression tree.
+
 Matrix multiplication and matrix-vector multiplication are constrained separately by `Production` to
 avoid confusing them with element-wise multiplication.
 
@@ -476,12 +525,14 @@ avoid confusing them with element-wise multiplication.
 
 Planned work includes:
 
-- Completing additional algorithms;
+- Completing Norm and expanding error/residual reporting;
+- Adding Cholesky and LDL factorizations for symmetric positive-definite systems;
+- Exposing Householder QR least-squares entry points;
+- Adding SVD, Hessenberg, and eigenvalue/singular-value routines;
 - Implementing transpose and orthogonal transforms in `Transform`;
 - Completing the `Signal`, `Geometry`, `Sparse`, `ML`, and `Image` modules;
 - Expanding systematic tests and benchmarks;
 - Improving API documentation;
-- Optimizing AVX2 and memory-access paths;
 - Keeping Core container semantics stable.
 
 The library is still under development. The hope is that, once complete, it will be a useful tool
