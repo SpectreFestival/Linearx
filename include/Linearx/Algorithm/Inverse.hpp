@@ -1,9 +1,12 @@
 #pragma once
 
 #include <Linearx/Core.hpp>
-#include <Linearx/Algorithm/LU.hpp>
-#include <Linearx/Algorithm/Solve.hpp>
+#include <Linearx/Algorithm/Inverse/Full.hpp>
+#include <Linearx/Algorithm/Inverse/Triangular.hpp>
+#include <Linearx/Algorithm/Inverse/Estimate.hpp>
 
+// Condition-number estimation is intentionally kept as an independent Internal API in
+// Inverse/Estimate.hpp. Inversion must not call it implicitly.
 #include <cstddef>
 #include <tuple>
 #include <type_traits>
@@ -11,64 +14,28 @@
 
 namespace linearx {
     /**
-     * @brief Computes the inverse of a square matrix view in place.
+     * @brief Inverts a square matrix view in place.
      *
-     * The matrix is factored once with LU, then each column of the identity is solved against the
-     * same factors. The result is assembled in a temporary matrix so a singular input leaves the
-     * view unchanged.
+     * This is the public view-level entry point for full inversion. It delegates to the
+     * LU-based `Internal_Full_Inverse_Matrix` kernel and therefore shares its pivoting,
+     * singularity handling, and failure guarantees.
      *
-     * @tparam T Scalar type; must be non-const.
+     * @tparam T Scalar type; `const` is not allowed.
      * @tparam L View storage order.
      * @param matrix Square matrix view; overwritten with its inverse on success.
-     * @return `true` on success, `false` for a non-square or singular matrix.
+     * @return `true` on success; `false` for a non-square or singular matrix.
      *
      * @pre `matrix.Rows( ) == matrix.Cols( )`.
-     * @note Allocates the LU factor matrix and one result matrix.
+     * @post On success, the view contains its inverse.
+     * @post On failure, the view is unchanged.
+     * @note The view is passed by value because it is a lightweight pointer-and-shape handle; its
+     *       referenced element buffer is still modified in place.
+     * @note Complexity is `O(n^3)` time and `O(n^2)` storage.
      */
     template <typename T, ViewLayout L>
     requires (!std::is_const_v<T>)
-    [[nodiscard]] constexpr bool Internal_Inverse(MatrixView<T, L>& matrix) noexcept {
-        if (matrix.Rows( ) != matrix.Cols( )) {
-            return false;
-        }
-
-        using Scalar = std::remove_const_t<T>;
-        constexpr Layout MatrixLayout =
-                (L == ViewLayout::RowOrder) ? Layout::RowMajor : Layout::ColMajor;
-
-        const std::size_t size = matrix.Rows( );
-
-        Matrix<Scalar, 0, 0, MatrixLayout> factors(size, size);
-        for (std::size_t row = 0; row < size; ++row) {
-            for (std::size_t col = 0; col < size; ++col) {
-                factors(row, col) = static_cast<Scalar>(matrix(row, col));
-            }
-        }
-
-        auto [lu, ipiv] = LU_Decomposition(std::move(factors));
-
-        Matrix<Scalar, 0, 0, MatrixLayout> result(size, size);
-        for (std::size_t col = 0; col < size; ++col) {
-            Vector<Scalar, 0> rhs = Vector<Scalar, 0>::Zeros(size);
-            rhs[col] = Scalar{1};
-
-            auto [solution, success] =
-                    Internal_Solve_From_Factors(lu, ipiv, std::move(rhs));
-            if (!success) {
-                return false;
-            }
-
-            for (std::size_t row = 0; row < size; ++row) {
-                result(row, col) = solution[row];
-            }
-        }
-
-        for (std::size_t row = 0; row < size; ++row) {
-            for (std::size_t col = 0; col < size; ++col) {
-                matrix(row, col) = result(row, col);
-            }
-        }
-        return true;
+    [[nodiscard]] constexpr bool InplaceInverse(MatrixView<T, L> matrix) noexcept {
+        return Internal_Full_Inverse_Matrix(matrix);
     }
 
     /**
@@ -92,7 +59,7 @@ namespace linearx {
         }
 
         auto matrixView = MatrixView{matrix};
-        const bool success = Internal_Inverse(matrixView);
+        const bool success = InplaceInverse(matrixView);
         return std::make_tuple(std::forward<Matrix<T, N, N, L>>(matrix), success);
     }
 

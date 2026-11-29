@@ -94,7 +94,7 @@ int main( ) {
         Matrix matrix = Matrix::From(2, 2, 4.0, 3.0, 2.0, 1.0);
         const Matrix original = matrix;
         linearx::MatrixView view = matrix;
-        const bool success = linearx::Internal_Inverse(view);
+        const bool success = linearx::InplaceInverse(view);
         Check("view inverse", success && IsIdentity(original * matrix));
     }
 
