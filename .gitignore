@@ -1,0 +1,7 @@
+/build
+/cmake-build_debug/
+/cmake-build-release/
+/ThridPart/
+/.idea/
+/.vs/
+/.vscode/

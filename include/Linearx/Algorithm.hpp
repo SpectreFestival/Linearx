@@ -1,0 +1,9 @@
+#pragma once
+
+#include <Linearx/Algorithm/LU.hpp>
+#include <Linearx/Algorithm/Solve.hpp>
+#include <Linearx/Algorithm/Determinant.hpp>
+#include <Linearx/Algorithm/Inverse.hpp>
+#include <Linearx/Algorithm/Trace.hpp>
+#include <Linearx/Algorithm/Solve.hpp>
+#include <Linearx/Algorithm/Rank.hpp>
