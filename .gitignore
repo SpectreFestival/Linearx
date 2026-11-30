@@ -10,13 +10,8 @@
 /LAPACK/
 /CBLAS/
 /__BLAS__/
-/Unique.hpp
-/Accelerate/.vs
-/Accelerate/Accelerate
-/Accelerate/Accelerate.slnx
-/Accelerate/Accelerate.vcxproj
-/Accelerate/Accelerate.vcxproj.user
+/Accelerate/
 /*.LNVX
 /*.LNMX
 /*.LNTX
-/.*LNUX
+/*.LNUX

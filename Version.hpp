@@ -1,0 +1,5 @@
+#pragma once
+
+#define LINEARX_VERSION_MAJOR 0
+#define LINEARX_VERSION_MINOR 0
+#define LINEARX_VERSION_PATCH 0

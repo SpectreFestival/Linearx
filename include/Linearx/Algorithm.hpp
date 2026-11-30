@@ -7,3 +7,4 @@
 #include <Linearx/Algorithm/Trace.hpp>
 #include <Linearx/Algorithm/Solve.hpp>
 #include <Linearx/Algorithm/Rank.hpp>
+#include <Linearx/Algorithm/Norm.hpp>
