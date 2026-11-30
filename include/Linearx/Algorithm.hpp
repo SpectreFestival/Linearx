@@ -8,3 +8,4 @@
 #include <Linearx/Algorithm/Solve.hpp>
 #include <Linearx/Algorithm/Rank.hpp>
 #include <Linearx/Algorithm/Norm.hpp>
+#include <Linearx/Algorithm/Cholesky.hpp>
