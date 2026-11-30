@@ -1,7 +1,7 @@
 #pragma once
 
 #include <Linearx/Core.hpp>
-#include <Linearx/Algorithm/Householder.hpp>
+#include <Linearx/Algorithm/QR/Householder.hpp>
 
 #include <cstddef>
 #include <tuple>

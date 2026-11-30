@@ -11,7 +11,7 @@ namespace linearx {
     /**
      * @brief Constructs a Householder reflector from a vector.
      *
-     * On entry `vector` contains the vector to eliminate. On return it contains the reflector
+     * On entry `vector` contains the vector to eliminate. On return, it contains the reflector
      * direction with `vector[0] == 1`; the trailing entries are the normalized components used by
      * `H = I - tau v v^T`.
      *

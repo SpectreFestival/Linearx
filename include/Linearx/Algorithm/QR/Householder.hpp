@@ -1,8 +1,8 @@
 #pragma once
 
 #include <Linearx/Core.hpp>
-#include <Linearx/Algorithm/Householder/Forward.hpp>
-#include <Linearx/Algorithm/Householder/Reflector.hpp>
+#include <Linearx/Algorithm/QR/Forward.hpp>
+#include <Linearx/Algorithm/QR/Reflector.hpp>
 
 #include <algorithm>
 #include <cstddef>
@@ -36,9 +36,7 @@ namespace linearx {
      */
     template <typename T, ViewLayout L>
     requires (!std::is_const_v<T>) && std::is_floating_point_v<T>
-    [[nodiscard]] constexpr bool Internal_Householder_QR_Decomposition(
-            MatrixView<T, L> matrix,
-            VectorView<T> tau) noexcept {
+    [[nodiscard]] constexpr bool Internal_Householder_QR_Decomposition(MatrixView<T, L> matrix, VectorView<T> tau) noexcept {
         const std::size_t rows = matrix.Rows( );
         const std::size_t cols = matrix.Cols( );
         const std::size_t steps = std::min(rows, cols);

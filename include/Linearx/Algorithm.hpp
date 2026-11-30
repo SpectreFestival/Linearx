@@ -9,3 +9,4 @@
 #include <Linearx/Algorithm/Rank.hpp>
 #include <Linearx/Algorithm/Norm.hpp>
 #include <Linearx/Algorithm/Cholesky.hpp>
+#include <Linearx/Algorithm/QR.hpp>
