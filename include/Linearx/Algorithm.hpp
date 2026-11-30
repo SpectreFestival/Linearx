@@ -10,3 +10,4 @@
 #include <Linearx/Algorithm/Norm.hpp>
 #include <Linearx/Algorithm/Cholesky.hpp>
 #include <Linearx/Algorithm/QR.hpp>
+#include <Linearx/Algorithm/SVD.hpp>
